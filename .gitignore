@@ -1,0 +1,17 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+.vscode/
+
+## SQLite database files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+## OS files
+.DS_Store
+Thumbs.db

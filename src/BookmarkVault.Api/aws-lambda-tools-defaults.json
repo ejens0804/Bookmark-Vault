@@ -1,0 +1,17 @@
+{
+  "Information": [
+    "This file provides default values for the deployment wizard inside Visual Studio and the AWS Lambda CLI.",
+    "To learn more about the Lambda CLI: https://github.com/aws/aws-extensions-for-dotnet-cli"
+  ],
+  "profile": "",
+  "region": "us-west-2",
+  "configuration": "Release",
+  "function-runtime": "dotnet8",
+  "function-memory-size": 512,
+  "function-timeout": 30,
+  "function-handler": "BookmarkVault.Api",
+  "framework": "net8.0",
+  "template": "serverless.template",
+  "template-parameters": "",
+  "s3-prefix": "BookmarkVault/"
+}
