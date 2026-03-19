@@ -1,3 +1,4 @@
+using Amazon.Lambda.AspNetCoreServer.Hosting;
 using BookmarkVault.Core.Interfaces;
 using BookmarkVault.Infrastructure.Data;
 using BookmarkVault.Infrastructure.Repositories;
@@ -7,9 +8,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // ── AWS Lambda Hosting ────────────────────────────────────────────
-// This single line makes the app work on both Kestrel (local) and Lambda.
-// When running locally, it's a no-op. On Lambda, it swaps the server.
-builder.Services.AddAWSLambdaHosting(Amazon.Lambda.AspNetCoreServer.LambdaEventSource.HttpApi);
+builder.Services.AddAWSLambdaHosting(LambdaEventSource.HttpApi);
 
 // ── Database ──────────────────────────────────────────────────────
 // On Lambda, SQLite writes to /tmp (the only writable path).
@@ -50,15 +49,12 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-    if (app.Environment.IsDevelopment())
+    if (db.Database.IsRelational())
     {
-        // In development, use Migrate() to apply pending migrations
         db.Database.Migrate();
     }
     else
     {
-        // On Lambda/production, use EnsureCreated() since migrations
-        // aren't practical with ephemeral SQLite in /tmp
         db.Database.EnsureCreated();
     }
 }

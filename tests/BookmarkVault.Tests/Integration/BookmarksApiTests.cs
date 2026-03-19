@@ -1,16 +1,25 @@
+using Xunit;
 using System.Net;
 using System.Net.Http.Json;
 using BookmarkVault.Core.DTOs;
 
 namespace BookmarkVault.Tests.Integration;
 
-public class BookmarksApiTests : IClassFixture<TestWebApplicationFactory>
+public class BookmarksApiTests : IDisposable
 {
+    private readonly TestWebApplicationFactory _factory;
     private readonly HttpClient _client;
 
-    public BookmarksApiTests(TestWebApplicationFactory factory)
+    public BookmarksApiTests()
     {
-        _client = factory.CreateClient();
+        _factory = new TestWebApplicationFactory();
+        _client = _factory.CreateClient();
+    }
+
+    public void Dispose()
+    {
+        _client.Dispose();
+        _factory.Dispose();
     }
 
     [Fact]

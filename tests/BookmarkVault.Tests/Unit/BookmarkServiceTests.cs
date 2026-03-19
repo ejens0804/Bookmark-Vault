@@ -1,3 +1,4 @@
+using Xunit;
 using BookmarkVault.Core.DTOs;
 using BookmarkVault.Core.Models;
 using BookmarkVault.Infrastructure.Repositories;
